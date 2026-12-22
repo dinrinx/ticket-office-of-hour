@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="413.84" height="42" viewBox="0 0 413.84 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="kiosk-plinth">
+<path id="Vector" d="M15.4 0.84H398.44L413 15.4V33.32C413 38.5467 409.64 41.16 402.92 41.16H10.92C4.2 41.16 0.84 38.5467 0.84 33.32V15.4L15.4 0.84Z" fill="#8B5933" stroke-width="1.68" stroke="#704329"/>
+<path id="Vector_2" d="M16.52 1.96H397.32L411.88 15.4V32.2C411.88 36.68 408.893 38.92 402.92 38.92H10.92C4.94667 38.92 1.96 36.68 1.96 32.2V15.4L16.52 1.96Z" fill="url(#paint0_linear_0_4)"/>
+<path id="Vector_3" d="M16.52 1.96H397.32L411.88 14.28H1.96L16.52 1.96Z" fill="#D5AA70"/>
+<path id="Vector_4" d="M6.44 15.4H407.4" stroke-width="1.68" stroke-linecap="round" stroke="#F3D39A"/>
+<path id="Vector_5" d="M10.92 31.08H402.92" stroke-width="1.12" stroke="#A77444"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="-123.48" y1="5.32" x2="-123.48" y2="41.16" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F3D39A"/>
+<stop offset="0.23" stop-color="#B9864F"/>
+<stop offset="1" stop-color="#80502E"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,147 @@
+.aging-stage {
+  --aging-spread: var(--aging-progress, 0);
+  --aging-patina: var(--aging-color, 0);
+  --aging-explanation: var(--aging-note, 0);
+  --aging-diameter: min(330px, 28vw, calc((var(--viewport) - var(--nav-height)) * .40));
+  --aging-caption: #e9af84;
+  --aging-arrow: #d68d61;
+  --aging-engraving: #261810;
+  --aging-unit: #653716;
+  min-height: calc(var(--viewport) - var(--nav-height));
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-block: clamp(26px, 8vh, 72px) clamp(20px, 5vh, 50px);
+  text-align: center;
+}
+
+.aging-heading h2 {
+  margin-inline: auto;
+  max-width: none;
+  font-size: clamp(37px, 5.28vw, 76px);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+
+.aging-heading p, .aging-explanation {
+  margin-inline: auto;
+  max-width: 59ch;
+  color: var(--light-muted);
+  font-size: clamp(16px, 1.6vw, 23px);
+  line-height: 1.4;
+}
+
+.aging-heading p { margin-top: clamp(8px, .78vw, 11px); }
+
+.aging-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 1140px);
+  margin-top: clamp(22px, 7vh, 62px);
+}
+
+.aging-pair figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: clamp(11px, 1.7vw, 24px);
+  min-width: 0;
+}
+
+.aging-before { transform: translateX(calc(50% * (1 - var(--aging-spread)))); }
+.aging-after {
+  transform: translateX(calc(-50% * (1 - var(--aging-spread))));
+  opacity: var(--aging-spread);
+}
+.aging-stage[data-split="false"] .aging-after { visibility: hidden; }
+
+.aging-coin {
+  position: relative;
+  width: var(--aging-diameter);
+  aspect-ratio: 1;
+}
+
+.aging-coin img { position: absolute; height: auto; }
+.aging-coin .token-rim { inset: 0; width: 100%; transform: none; }
+.aging-coin .token-brass { inset: 3.95%; width: 92.1%; transform: none; }
+.aging-coin .aging-sector { top: 3.95%; left: 50%; width: 46.05%; }
+.aging-coin .aging-patina { opacity: var(--aging-patina); }
+.aging-coin .token-ticks { inset: 11.84%; width: 76.32%; transform: none; }
+.aging-coin .token-ring { inset: 19.08%; width: 61.84%; transform: none; }
+
+.aging-coin .token-engraving {
+  gap: clamp(4px, 1vw, 12px);
+  color: var(--aging-unit);
+  text-transform: uppercase;
+  font: 600 clamp(11px, calc(var(--aging-diameter) * .066), 22px)/1.2 var(--font-engraving);
+}
+.aging-coin .token-engraving strong {
+  color: var(--aging-engraving);
+  font: 800 calc(var(--aging-diameter) * .237)/1 var(--font-engraving);
+  letter-spacing: -.05em;
+}
+.aging-coin .token-engraving .aging-nominal-after { display: none; }
+.aging-stage[data-marker="3"] .aging-after .aging-nominal-before { display: none; }
+.aging-stage[data-marker="3"] .aging-after .aging-nominal-after { display: block; }
+
+.aging-pair figcaption {
+  min-height: 2.7em;
+  color: var(--aging-caption);
+  font-size: clamp(12px, 1.11vw, 16px);
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.aging-after figcaption span { display: none; }
+:where(.aging-stage[data-marker="0"]) .aging-after [data-marker="0"],
+:where(.aging-stage[data-marker="1"]) .aging-after [data-marker="1"],
+:where(.aging-stage[data-marker="2"]) .aging-after [data-marker="2"],
+:where(.aging-stage[data-marker="3"]) .aging-after [data-marker="3"] { display: inline; }
+
+.aging-arrow {
+  position: absolute;
+  top: calc(var(--aging-diameter) * .47);
+  left: 50%;
+  font-size: clamp(21px, 3.82vw, 55px);
+  line-height: 1;
+  color: var(--aging-arrow);
+  opacity: var(--aging-spread);
+  transform: translate(-50%, -50%);
+}
+
+.aging-explanation {
+  visibility: hidden;
+  opacity: var(--aging-explanation);
+  margin-top: clamp(12px, 3.8vh, 41px);
+  font-size: clamp(15px, 1.67vw, 24px);
+}
+.aging-stage[data-marker="3"] .aging-explanation { visibility: visible; }
+.aging-explanation span { display: block; }
+
+@media (max-width: 767px) {
+  .aging-stage {
+    --aging-diameter: clamp(125px, 38vw, 235px);
+    padding-block: clamp(18px, 4vh, 34px) 18px;
+  }
+  .aging-heading h2 { max-width: 13ch; font-size: clamp(33px, 9vw, 58px); line-height: 1.04; }
+  .aging-heading p { max-width: 34ch; line-height: 1.3; }
+  .aging-pair { width: min(100%, 650px); margin-top: clamp(16px, 4vh, 35px); }
+  .aging-pair figcaption { padding-inline: 4px; letter-spacing: .04em; }
+  .aging-explanation { max-width: min(42ch, 100%); margin-top: clamp(8px, 2vh, 18px); line-height: 1.36; }
+  .aging-explanation span + span { margin-top: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 480px) {
+  .aging-scene::after { display: none; }
+  .aging-scene .scene-pin { position: static; min-height: 0; }
+  .aging-stage { --aging-spread: 1; --aging-patina: 1; --aging-explanation: 1; min-height: 0; }
+  .aging-stage[data-split] .aging-after, .aging-explanation { visibility: visible; }
+  .aging-stage[data-marker] .aging-after .aging-nominal-before,
+  .aging-after figcaption span[data-marker] { display: none; }
+  .aging-stage[data-marker] .aging-after .aging-nominal-after,
+  .aging-after figcaption span[data-marker="3"] { display: inline; }
+}

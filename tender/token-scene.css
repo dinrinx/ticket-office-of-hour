@@ -1,0 +1,291 @@
+.token-stage {
+  --token-diameter: min(405px, 48cqh, 44vw);
+  --token-depth: calc(var(--token-diameter) * .075);
+  --token-tilt: 0deg;
+  --token-spin: 0deg;
+  --token-fill: 0deg;
+  --token-final-size: .96;
+  --token-coin: 0;
+  --token-final: 0;
+  --token-drop: 0;
+  --token-contact: 0;
+  --token-hands: 0;
+  --token-hand-offset: 1;
+  --token-care: 0;
+  --token-sparks: 0;
+  --token-sector: 1;
+  --token-timer-alpha: 1;
+  --token-engraving: #573117;
+  --token-final-center: 50%;
+  position: relative;
+  container-type: size;
+  height: calc(var(--viewport) - var(--nav-height));
+  overflow: clip;
+  isolation: isolate;
+  background: var(--dark);
+}
+
+.token-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(882px, 88vw, 105cqh);
+  height: auto;
+  opacity: var(--token-coin);
+  transform: translate(-50%, -50%);
+}
+
+.token-figure {
+  position: absolute;
+  top: calc(50% + (var(--token-final-center) - 50%) * var(--token-final));
+  left: 50%;
+  width: var(--token-diameter);
+  aspect-ratio: 1;
+  opacity: var(--token-coin);
+  transform: translate(-50%, calc(-50% - 12cqh * var(--token-drop)))
+             scale(calc(1 - (1 - var(--token-final-size)) * var(--token-final)));
+}
+
+.token-camera, .token-mesh, .token-face { position: absolute; inset: 0; }
+.token-camera { perspective: 1050px; }
+
+.token-mesh {
+  transform-style: preserve-3d;
+  transform: rotate3d(-.53, .85, 0, var(--token-tilt)) rotateZ(var(--token-spin));
+}
+
+.token-mesh > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6.8%;
+  height: var(--token-depth);
+  background: linear-gradient(0deg, #683718aa, transparent 22%, #fff0c699 53%, transparent 72%, #6e391e99),
+              hsl(28 61% var(--edge-light));
+  transform: translate(-50%, -50%) rotateZ(var(--edge-angle))
+             translateY(calc(-.499 * var(--token-diameter))) rotateX(90deg);
+}
+
+.token-face {
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b07036, #f4c786 43%, #8f4c27);
+  backface-visibility: hidden;
+}
+
+.token-face-front { transform: translateZ(calc(var(--token-depth) / 2)); }
+.token-face-back { transform: rotateY(180deg) translateZ(calc(var(--token-depth) / 2)); }
+
+.token-face img { position: absolute; height: auto; }
+.token-rim { inset: 50% 0 auto; width: 100%; transform: translateY(-50%); }
+.token-brass { inset: 50% 2.57% auto; width: 94.86%; transform: translateY(-50%); }
+.token-third { top: 6.7%; left: 50%; width: 45.34%; opacity: var(--token-sector); }
+.token-third-final { opacity: var(--token-final); }
+.token-ticks { inset: 50% 9.2% auto; width: 81.6%; transform: translateY(-50%); }
+.token-ring { inset: 50% 12.53% auto; width: 74.94%; transform: translateY(-50%); }
+
+.token-fill {
+  position: absolute;
+  inset: 4.7% 2.57%;
+  border-radius: 50%;
+  background: conic-gradient(#ce7447 var(--token-fill), transparent 0);
+  opacity: var(--token-timer-alpha);
+  transform: rotateZ(calc(-1 * var(--token-spin)));
+}
+
+.token-engraving {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  font: 700 clamp(9px, calc(var(--token-diameter) * .028), 12px)/1.2 var(--font-engraving);
+  text-align: center;
+  letter-spacing: .12em;
+  color: var(--token-engraving);
+}
+
+.token-engraving strong {
+  font: 700 calc(var(--token-diameter) * .155)/1 var(--font-main);
+  letter-spacing: -.04em;
+}
+
+.token-face-front .token-engraving { transform: rotateZ(calc(-1 * var(--token-spin))); }
+.token-face-back .token-engraving { transform: rotateZ(-32deg); }
+.token-face-back .token-engraving strong { font-size: calc(var(--token-diameter) * .087); }
+
+.token-hands, .token-care, .token-facts { position: absolute; inset: 0; }
+
+.token-hands-art {
+  position: absolute;
+  top: 0;
+  left: 70%;
+  height: 100%;
+  aspect-ratio: .63;
+  max-width: 58%;
+  transform: translateX(-50%);
+  container-type: size;
+  mix-blend-mode: screen;
+}
+
+.hand-approach, .hand-clasp { position: absolute; overflow: clip; }
+.hand-approach {
+  width: 100%;
+  height: 50%;
+  opacity: calc(var(--token-hands) * (1 - var(--token-contact)));
+}
+
+.hand-upper { top: 0; transform: translateY(calc(-85% * var(--token-hand-offset))); }
+.hand-lower { bottom: 0; transform: translateY(calc(85% * var(--token-hand-offset))); }
+
+.hand-source { position: absolute; max-width: none; }
+.hand-approach .hand-source {
+  left: calc(50% - 34.8cqh);
+  width: auto;
+  height: 200%;
+}
+.hand-upper .hand-source { top: 0; }
+.hand-lower .hand-source { bottom: 0; }
+
+/* The source sheet's right half is horizontal. Rotate just that crop. */
+.hand-clasp {
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 63cqh;
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: var(--token-contact);
+}
+.hand-clasp .hand-source {
+  top: calc(50% - 74.7cqh);
+  left: -101.1cqh;
+  height: 150.08cqh;
+  width: auto;
+}
+
+.hand-sparks {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  opacity: var(--token-sparks);
+}
+.hand-sparks i {
+  position: absolute;
+  left: calc(var(--x) * (100cqh / 842));
+  top: calc(var(--y) * (100cqh / 842));
+  width: max(3px, calc(var(--size) * (100cqh / 842)));
+  height: max(1px, .24cqh);
+  border-radius: 1px;
+  background: #fad197;
+  transform: rotate(var(--angle));
+}
+
+.token-care {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: clamp(14px, 2.5vh, 30px);
+  opacity: var(--token-care);
+}
+.token-care h2 {
+  font-size: clamp(42px, 5.84vw, 84px);
+  font-weight: 700;
+  line-height: .99;
+}
+.token-care h2 span { display: block; }
+.token-care p { max-width: min(32vw, 430px); }
+
+.token-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(var(--token-diameter), 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(18px, 4vw, 65px);
+  opacity: var(--token-final);
+}
+.token-facts article:first-child { grid-column: 1; }
+.token-facts article:last-child { grid-column: 3; }
+.token-facts article { min-width: 0; }
+.token-facts h2 {
+  max-width: none;
+  margin-bottom: clamp(12px, 1.6vw, 24px);
+  font-size: clamp(32px, 3.96vw, 57px);
+  font-weight: 700;
+  line-height: 1.02;
+}
+.token-facts article:last-child h2 { font-size: clamp(28px, 3vw, 43px); }
+.token-facts article:last-child::before {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin-bottom: clamp(12px, 1.6vw, 24px);
+  background: var(--nav-active);
+}
+.token-care p, .token-facts p {
+  color: var(--light-muted);
+  font-size: clamp(16px, 1.32vw, 19px);
+  line-height: 1.45;
+}
+
+@media (max-width: 1000px) {
+  .token-stage {
+    --token-diameter: min(54vw, 36cqh, 360px);
+    --token-final-size: .78;
+    --token-fact-top: clamp(10px, 3cqh, 34px);
+    --token-final-center: calc(var(--token-fact-top) + var(--token-diameter) * var(--token-final-size) / 2);
+  }
+  .token-glow { top: calc(50% + (var(--token-final-center) - 50%) * var(--token-final)); }
+  .token-hands-art { left: 50%; height: min(54cqh, calc(100% - 192px)); max-width: 100%; }
+  .token-care {
+    inset: auto 0 0;
+    justify-items: center;
+    padding-bottom: clamp(16px, 5cqh, 36px);
+    text-align: center;
+    gap: 12px;
+  }
+  .token-care h2, .token-care p { max-width: min(100%, 480px); }
+  .token-care h2 { font-size: clamp(30px, 8.6vw, 53px); }
+  .token-care h2 span { display: inline; }
+  .token-facts {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+    align-content: start;
+    gap: clamp(12px, 2.8cqh, 28px);
+    padding-top: calc(var(--token-fact-top) + var(--token-diameter) * var(--token-final-size) + 16px);
+  }
+  .token-facts article:first-child, .token-facts article:last-child { grid-column: 1; }
+  .token-facts h2 { font-size: clamp(29px, 6.7vw, 44px); margin-bottom: 8px; }
+  .token-facts article:last-child h2 { font-size: clamp(25px, 5.8vw, 36px); }
+  .token-facts article:last-child::before { margin-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 460px) {
+  .token-scene::after { display: none; }
+  .token-scene .scene-pin { position: static; min-height: 0; }
+  .token-stage {
+    --token-diameter: min(54vw, 320px);
+    display: grid;
+    justify-items: center;
+    height: auto;
+    overflow: visible;
+    container-type: normal;
+    padding-block: 28px;
+    gap: 24px;
+  }
+  .token-glow { display: none; }
+  .token-figure, .token-hands, .token-care, .token-facts {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+  }
+  .token-hands { display: grid; justify-items: center; gap: 22px; }
+  .token-hands-art { position: relative; inset: auto; height: 230px; transform: none; }
+  .token-hands .hand-approach, .hand-sparks { display: none; }
+  .token-hands .hand-clasp { opacity: 1; }
+  .token-mesh, .token-face-front .token-engraving { transform: none; }
+  .token-fill { display: none; }
+  .token-third { opacity: 0; }
+  .token-third-final { opacity: 1; }
+  .token-care p { max-width: 44ch; }
+  .token-facts { display: grid; grid-template-columns: minmax(0, 440px); padding-top: 0; gap: 24px; }
+  .token-facts article:first-child, .token-facts article:last-child { grid-column: 1; }
+}

@@ -1,0 +1,248 @@
+.network-handoff {
+  --network-height: calc(var(--viewport) - var(--nav-height));
+  --network-map-top: 0%;
+  --network-map-height: 100%;
+  --network-origin: calc(var(--network-map-top) + var(--network-map-height) * (458 / 842));
+  --network-copper: #da8c5e;
+  --network-brass: #edce98;
+  --network-map: 0;
+  --network-seed: 0;
+  --network-scale: 1;
+  --network-diagram: 1;
+  --network-names: 1;
+  position: relative;
+  isolation: isolate;
+}
+
+.network-scene, .network-handoff > #who { position: relative; z-index: 1; }
+.network-handoff .scene-pin { background: transparent; }
+.network-stage {
+  position: relative;
+  height: var(--network-height);
+  container-type: size;
+  overflow: clip;
+}
+
+.network-copy, .network-legend { position: absolute; inset-inline: 0; }
+.network-copy { top: clamp(30px, 7.36cqh, 62px); }
+.network-copy p:not(.network-label, .network-title-city) {
+  color: var(--light-muted);
+  max-width: 110ch;
+  font-size: clamp(15px, 1.39vw, 20px);
+  line-height: 1.45;
+}
+.network-label {
+  color: var(--network-copper);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .13em;
+}
+.network-copy h2, .network-copy .network-title-city {
+  margin: clamp(13px, 2.73cqh, 23px) 0 13px;
+  max-width: none;
+  color: var(--light);
+  font-size: clamp(38px, 5.97vw, 86px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.056em;
+}
+.network-copy-names { opacity: var(--network-names); }
+.network-copy-city { top: clamp(22px, 5.2cqh, 44px); opacity: var(--network-seed); }
+.network-copy-city .network-title-city { font-size: clamp(32px, 3.89vw, 56px); margin-block: 10px 5px; }
+.network-legend {
+  bottom: clamp(14px, 7.4cqh, 62px);
+  margin: 0;
+  max-width: none;
+  font-size: clamp(12px, 1.1vw, 16px);
+  color: var(--light-muted);
+}
+.network-legend-names { opacity: var(--network-names); }
+.network-legend-city { bottom: clamp(13px, 2.4cqh, 20px); opacity: var(--network-seed); }
+
+.network-diagram {
+  --network-node: clamp(58px, 6.4vw, 92px);
+  position: absolute;
+  top: var(--network-origin);
+  left: 50%;
+  width: min(calc(100% - 2 * var(--gutter)), 1140px);
+  height: min(442px, 53cqh);
+  opacity: var(--network-diagram);
+  transform: translate(-50%, -40.72%) scale(var(--network-scale));
+  transform-origin: 50% 40.72%;
+}
+.network-routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.network-routes-compact { display: none; }
+.network-route-copper, .network-arrow-copper { stroke: var(--network-copper); }
+.network-route-brass, .network-arrow-brass { stroke: var(--network-brass); }
+.network-routes path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.network-route-base, .network-route-active { stroke-width: 1.65; vector-effect: non-scaling-stroke; }
+.network-route-base { opacity: .38; }
+.network-route-active { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--ink)); }
+.network-route-tip { stroke: transparent; stroke-width: 1.65; opacity: clamp(0, (var(--ink) - .95) * 20, 1); }
+
+.network-people { list-style: none; margin: 0; padding: 0; }
+.network-person, .network-episode {
+  position: absolute;
+  top: var(--wide-y);
+  left: var(--wide-x);
+}
+.network-person {
+  --lit: var(--network-light);
+  width: var(--network-node);
+  height: var(--network-node);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.network-person-copper { --person-tone: var(--network-copper); }
+.network-person-brass { --person-tone: var(--network-brass); }
+
+.network-person strong {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--person-tone) calc(39% + var(--lit) * 61%), #3a2116);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--person-tone) calc(var(--lit) * 42%), #3a2116);
+  box-shadow: 0 0 calc(var(--lit) * 25px) color-mix(in srgb, var(--person-tone) 48%, transparent);
+  color: var(--light);
+  font-size: clamp(14px, 1.53vw, 22px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.network-person span {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 160px;
+  transform: translateX(-50%);
+  font-size: clamp(12px, .91vw, 13px);
+  line-height: 1.35;
+  color: var(--light-muted);
+  opacity: var(--network-names);
+}
+.network-episode {
+  margin: 0;
+  color: var(--network-copper);
+  font-size: clamp(12px, 1.04vw, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  opacity: var(--network-names);
+}
+.network-episode:last-child { color: var(--network-brass); }
+
+.city-layer { position: absolute; inset: 0; pointer-events: none; }
+.city-viewport {
+  position: sticky;
+  top: 0;
+  height: var(--network-height);
+}
+.city-canvas {
+  position: absolute;
+  inset: var(--network-map-top) 0 auto;
+  height: var(--network-map-height);
+  opacity: var(--network-map);
+}
+.city-canvas svg { display: block; width: 100%; height: 100%; }
+.city-marks { opacity: .8; }
+.city-north {
+  position: absolute;
+  top: 21.97%;
+  left: 91.81%;
+  transform: translateX(-50%);
+  color: #be8a66;
+  font-size: 13px;
+  font-weight: 700;
+}
+.city-edge {
+  visibility: hidden;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--drawn, 0));
+}
+.city-edge[data-drawing] { visibility: visible; }
+.city-point {
+  visibility: hidden;
+  stroke: var(--network-brass);
+  vector-effect: non-scaling-stroke;
+  opacity: .86;
+}
+.city-point[data-lit] { visibility: visible; }
+.city-seed {
+  position: absolute;
+  top: var(--network-origin);
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f5d6a0;
+  border-radius: 50%;
+  background: #fff1d0;
+  box-shadow: 0 0 0 5px #f3b37b35, 0 0 16px #ffcb8c;
+  transform: translate(-50%, -50%);
+  opacity: var(--network-seed);
+}
+.city-seed span {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--network-brass);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 767px) {
+  .network-handoff { --network-map-top: 24%; --network-map-height: 68%; }
+  .network-copy { top: 21px; }
+  .network-copy h2 { font-size: clamp(31px, 8.6vw, 56px); margin-block: 8px 10px; }
+  .network-copy-city .network-title-city { font-size: clamp(30px, 8vw, 48px); }
+  .network-copy p:not(.network-label) { line-height: 1.34; }
+  .network-diagram {
+    --network-node: clamp(45px, 14vw, 56px);
+    width: min(calc(100% - 2 * var(--gutter)), 460px);
+    height: clamp(217px, 49cqh, 255px);
+    transform: translate(-50%, -47%) scale(var(--network-scale));
+    transform-origin: 50% 47%;
+  }
+  .network-person, .network-episode { top: var(--compact-y); left: var(--compact-x); }
+  .network-person span { width: min(26vw, 93px); top: calc(100% + 5px); }
+  .network-episode { transform: translate(-50%, -50%); white-space: nowrap; }
+  .network-routes-wide, .city-shortcut, .city-marks, .city-north { display: none; }
+  .network-routes-compact { display: block; }
+  .network-legend-names { bottom: 16px; }
+  .city-edge { stroke-width: 1; }
+  .city-point { stroke-width: 2.1; }
+  .city-seed span { bottom: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 490px) {
+  .network-scene::after { display: none; }
+  .network-scene .scene-pin { position: static; min-height: 0; padding-block-end: 0; }
+  .network-stage { height: auto; container-type: normal; overflow: visible; padding-block: 24px; }
+  .network-copy-names, .network-legend-names { position: static; opacity: 1; }
+  .network-copy-city, .network-legend-city { display: none; }
+  .network-diagram {
+    position: relative;
+    inset: auto;
+    margin: 16px auto;
+    height: clamp(230px, 31vw, 360px);
+    transform: none;
+    opacity: 1;
+  }
+  .network-person { --lit: 1; }
+  .network-person span, .network-episode { opacity: 1; }
+  .network-route-active { stroke-dashoffset: 0; }
+  .network-route-tip { opacity: 1; }
+  .city-layer { position: relative; }
+  .city-viewport { position: relative; height: clamp(210px, 52vw, 650px); }
+  .city-canvas { top: 0; height: 100%; opacity: 1; }
+  .city-seed { top: 54.39%; opacity: 1; }
+  .city-edge { visibility: visible; stroke-dashoffset: 0; }
+  .city-point { visibility: visible; }
+}

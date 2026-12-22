@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="384.72" height="419.44" viewBox="0 0 384.72 419.44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="kiosk-body">
+<path id="Vector" d="M24.36 0.84H360.36C376.04 0.84 383.88 9.05333 383.88 25.48V418.6H0.84V25.48C0.84 9.05333 8.68 0.84 24.36 0.84Z" fill="#75482B" stroke-width="1.68" stroke="#2A180F"/>
+<path id="Vector_2" d="M24.36 3.08002H353.64C368.573 3.08002 376.04 10.5467 376.04 25.48V416.36H7.56V25.48C7.56 10.5467 13.16 3.08002 24.36 3.08002Z" fill="url(#paint0_linear_0_45)"/>
+<path id="Vector_3" d="M16.52 405.16V27.72C16.52 18.76 21 14.28 29.96 14.28H352.52" stroke-width="1.68" stroke="#F3D39A" stroke-opacity="0.6"/>
+<path id="Vector_4" d="M364.84 31.08V406.28" stroke-width="2.24" stroke="#81502E"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_45" x1="-1.4" y1="-115.64" x2="386.12" y2="-115.64" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B9864F"/>
+<stop offset="0.13" stop-color="#F3D39A"/>
+<stop offset="0.4" stop-color="#D5AE73"/>
+<stop offset="0.78" stop-color="#B9864F"/>
+<stop offset="1" stop-color="#81502E"/>
+</linearGradient>
+</defs>
+</svg>

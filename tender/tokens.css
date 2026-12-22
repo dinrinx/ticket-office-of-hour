@@ -1,0 +1,49 @@
+:root {
+  --paper: #f3efe3;
+  --paper-order: #f2eee4;
+  --dark: #2b180f;
+  --footer: #2b190f;
+  --ink: #201a15;
+  --ink-warm: #241910;
+  --light: #faead5;
+  --light-muted: #dfc1a6;
+  --nav: #d98252;
+  --nav-active: #f0a36b;
+  --progress-track: #a65834;
+  --progress-fill: #ffd0a6;
+  --brass-highlight: #ffe6b0;
+  --copper: #b56b44;
+  --patina: #577866;
+
+  --font-main: Manrope, Arial, sans-serif;
+  --font-engraving: Inter, Arial, sans-serif;
+  --body-size: clamp(1rem, 1.6vw, 1.5625rem);
+  --body-leading: 1.45;
+  --title-size: clamp(4.75rem, 8.5vw, 8.6875rem);
+  --title-tracking: -.05em;
+  --gutter: clamp(56px, 5vw, 80px);
+  --grid-columns: 12;
+  --radius-pill: 999px;
+  --viewport: 100vh;
+  --nav-base-height: 58px;
+  --nav-height: calc(var(--nav-base-height) + env(safe-area-inset-bottom, 0px));
+  --progress-height: 4px;
+}
+
+@supports (height: 100svh) {
+  :root { --viewport: 100svh; }
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --gutter: clamp(32px, 4vw, 48px);
+    --title-size: clamp(3.5rem, 8vw, 5.5rem);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: clamp(16px, 5vw, 24px);
+    --title-size: clamp(2.25rem, 10vw, 4rem);
+  }
+}
