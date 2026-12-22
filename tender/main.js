@@ -1,29 +1,23 @@
 import { assetUrl } from './assets.js';
-import { chapterRange, chapters, content } from './content.js';
-import { startScrollProgress } from './scroll-progress.js';
+import { chapterRange, chapters, content } from './content.js?s9=1';
+import { startScrollProgress } from './scroll-progress.js?s7=1';
 import { storyMarkup, storyScene } from './story.js?entry=2';
 import { answerMarkup, answerScene } from './answer.js?entry=2';
 import { tokenMarkup, tokenScene } from './token-scene.js?entry=2';
 import { agingMarkup, agingScene } from './aging.js?entry=2';
-import { processMarkup, processScene } from './process.js?entry=2';
+import { processMarkup, processScene } from './process.js?s8=1';
 import { networkMarkup, networkScene } from './network.js?entry=2';
+import { pickupMarkup, pickupScene } from './pickup.js?s9=1';
+import { radialMarkup, radialScene } from './radial.js';
 
-const { brand, hero, story, answer, order, links, fiction } = content;
-const chapterLinks = chapters.map(({ id, number, title }) => `
-  <li><a href="#${id}"><span class="chapter-number" aria-hidden="true">${number}</span><span>${title}</span></a></li>
+import { finalMarkup, footerMarkup, finalScene } from './final.js';
+
+const { brand, hero, story, answer, order, links } = content;
+
+const renderChapterLinks = (current) => chapters.map(({ id, number, title }) => `
+  <li><a href="#${id}" ${id === current ? 'aria-current="location"' : ''}><span class="chapter-number" aria-hidden="true">${number}</span><span>${title}</span></a></li>
 `).join('');
-
-const chapterPlaceholder = ({ id, title, text, travel }) => `
-  <section class="scene" id="${id}" aria-labelledby="${id}-title" tabindex="-1"
-    style="--scene-travel: ${travel}vh; --scene-travel-small: ${travel}svh">
-    <div class="scene-pin">
-      <div class="scene-content frame">
-        <h2 id="${id}-title">${title}</h2>
-        <p>${text}</p>
-      </div>
-    </div>
-  </section>
-`;
+const chapterLinks = renderChapterLinks();
 
 document.querySelector('#tender').innerHTML = `
   <header class="site-header frame" id="${hero.id}" tabindex="-1">
@@ -58,26 +52,19 @@ document.querySelector('#tender').innerHTML = `
       ${processMarkup(chapters[1], content.process)}
       <div class="network-handoff">
         ${networkMarkup(content.network)}
-        ${chapterPlaceholder(chapters[2])}
+        ${radialMarkup(chapters[2], content.radialFacts)}
       </div>
-      ${chapterPlaceholder(chapters[3])}
-      <nav class="chapter-nav" aria-label="Разделы TENDER" hidden>
+      <div class="final-handoff">
+        ${pickupMarkup(chapters[3], content.pickup, content.process.cashier, renderChapterLinks(chapters[3].id))}
+        ${finalMarkup(order)}
+      </div>
+      <nav id="chapter-nav" class="chapter-nav" aria-label="Разделы TENDER" hidden>
         <div class="chapter-progress" aria-hidden="true"></div>
         <ol>${chapterLinks}</ol>
       </nav>
     </div>
-    <section class="panel order frame" id="${order.id}" aria-labelledby="order-title" tabindex="-1">
-      <h2 id="order-title">${order.title}</h2>
-      <p>${order.text}</p>
-      <p class="order-note">${order.note}</p>
-    </section>
   </main>
-  <footer class="site-footer frame">
-    <p class="wordmark">${brand}</p>
-    <p>${fiction}</p>
-    <nav aria-label="Меню в подвале"><ol>${chapterLinks}</ol></nav>
-    <a href="#${hero.id}">${links.top}</a>
-  </footer>
+  ${footerMarkup(content, chapterLinks)}
 `;
 
 const menu = document.querySelector('.site-menu');
@@ -94,7 +81,7 @@ document.addEventListener('keydown', (event) => {
   summary.focus();
 });
 
-const navigation = document.querySelector('.chapter-nav');
+const navigation = document.getElementById('chapter-nav');
 const navLinks = [...navigation.querySelectorAll('a')];
 let activeLink;
 const showcaseEnd = 300 / 1440;
@@ -116,7 +103,8 @@ const scenes = chapters.flatMap(({ id }, chapterIndex) => {
       { ...networkScene(document.getElementById(content.network.id)), chapterIndex, range: [processEnd, range[1]] },
     ];
   }
-  return { wrapper, pin: wrapper.querySelector('.scene-pin'), chapterIndex, range };
+  if (chapterIndex === 2) return { ...radialScene(wrapper), chapterIndex, range };
+  return { ...pickupScene(wrapper), chapterIndex, range };
 });
 
 startScrollProgress(scenes, ({ index, progress, visible }) => {
@@ -130,6 +118,7 @@ startScrollProgress(scenes, ({ index, progress, visible }) => {
 }, [
   storyScene(document.getElementById(story.id), story.states),
   answerScene(document.getElementById(answer.id)),
+  finalScene(document.getElementById(order.id), order),
 ]);
 
 // Resolve an initial fragment after the module has inserted its target.

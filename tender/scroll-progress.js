@@ -20,7 +20,7 @@ export function startScrollProgress(scenes, renderNavigation, localScenes = []) 
         const bottom = start + bounds.height;
         const pinned = getComputedStyle(pin).position === 'sticky';
         const travel = pinned ? bounds.height - pin.offsetHeight : bounds.height;
-        return { start, bottom, travel: Math.max(1, travel) };
+        return { start, bottom, pinned, travel: Math.max(1, travel) };
       });
       needsMeasure = false;
     }
@@ -37,12 +37,15 @@ export function startScrollProgress(scenes, renderNavigation, localScenes = []) 
       }
     });
 
-    const { start, travel } = geometry[index];
-    const { chapterIndex, range: [from, to] } = scenes[index];
-    const progress = from + (to - from) * clamp((scrollY - start) / travel);
+    const { start, travel, pinned } = geometry[index];
+    const { chapterIndex, range: [from, to], activation = 0 } = scenes[index];
+    const localProgress = (scrollY - start) / travel;
+    const delay = pinned ? activation : 0;
+    const activeChapter = localProgress < delay && delay > 0 ? scenes[index - 1].chapterIndex : chapterIndex;
+    const progress = from + (to - from) * clamp((localProgress - delay) / (1 - delay));
     const visible = scrollY + anchorTolerance >= geometry[0].start && scrollY < geometry[scenes.length - 1].bottom;
-    if (chapterIndex !== lastNavigation.index || progress !== lastNavigation.progress || visible !== lastNavigation.visible) {
-      lastNavigation = { index: chapterIndex, progress, visible };
+    if (activeChapter !== lastNavigation.index || progress !== lastNavigation.progress || visible !== lastNavigation.visible) {
+      lastNavigation = { index: activeChapter, progress, visible };
       renderNavigation(lastNavigation);
     }
   }

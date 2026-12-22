@@ -1,7 +1,7 @@
 import { assetUrl } from './assets.js';
 const cashierLayers = ['body', 'canopy', 'sign', 'window', 'panel', 'counter', 'token', 'plinth'];
 
-function cashierMarkup({ title, window }) {
+export function cashierMarkup({ title, window }) {
   return `
     <div class="process-media cashier" role="img" aria-label="${title}, ${window}">
       <img class="cashier-glow" src="${assetUrl('cashier/glow.svg')}" alt="">
