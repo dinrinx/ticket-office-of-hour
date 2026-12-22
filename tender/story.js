@@ -1,5 +1,6 @@
+import { assetUrl } from './assets.js';
 const asset = (name, className = '') =>
-  `<img class="${className}" src="./assets/s1/${name}" alt="" draggable="false">`;
+  `<img class="${className}" src="${assetUrl(`s1/${name}`)}" alt="" draggable="false">`;
 
 function layers(states, getText, className) {
   return `<span class="${className} story-layers">${states.map((state, index) =>

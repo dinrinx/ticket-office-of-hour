@@ -1,4 +1,4 @@
-import { coinAsset, coinFaceLayers } from './coin.js';
+import { coinAsset, coinFaceLayers } from './coin.js?entry=2';
 
 const travel = 130;
 const splitEnd = .20;

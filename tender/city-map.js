@@ -1,3 +1,4 @@
+import { assetUrl } from './assets.js';
 import { cityPoints, cityWaves, cityCrossings } from './city-map-data.js';
 
 const waveStops = [.49, .62, .76, .90, 1];
@@ -74,8 +75,8 @@ export function cityMapMarkup(seed) {
       <div class="city-viewport">
         <div class="city-canvas">
           <svg viewBox="0 0 1440 842" preserveAspectRatio="none" focusable="false">
-            <image width="1440" height="842" href="./assets/s6/streets.svg"/>
-            <image class="city-marks" width="1440" height="842" href="./assets/s6/marks.svg"/>
+            <image width="1440" height="842" href="${assetUrl('s6/streets.svg')}"/>
+            <image class="city-marks" width="1440" height="842" href="${assetUrl('s6/marks.svg')}"/>
             <g fill="none" stroke-linecap="round">${links}${points}</g>
           </svg>
           <span class="city-north">С</span>

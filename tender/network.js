@@ -1,4 +1,4 @@
-import { cityMapMarkup, cityMapRenderer } from './city-map.js';
+import { cityMapMarkup, cityMapRenderer } from './city-map.js?entry=2';
 
 const wide = {
   size: [1140, 442], radius: 50,

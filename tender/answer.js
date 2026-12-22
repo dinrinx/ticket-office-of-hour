@@ -1,3 +1,4 @@
+import { assetUrl } from './assets.js';
 export function answerMarkup({ id, label, title, text, link }, target) {
   return `
     <section class="answer-scene" id="${id}" aria-labelledby="answer-title">
@@ -12,8 +13,8 @@ export function answerMarkup({ id, label, title, text, link }, target) {
         </div>
         <div class="answer-decoration" aria-hidden="true">
           <div class="answer-ring">
-            <img class="answer-band" src="./assets/s2/answer-ring.svg" alt="">
-            <img class="answer-ticks" src="./assets/s2/answer-ticks.png" alt="">
+            <img class="answer-band" src="${assetUrl('s2/answer-ring.svg')}" alt="">
+            <img class="answer-ticks" src="${assetUrl('s2/answer-ticks.png')}" alt="">
           </div>
         </div>
       </div>

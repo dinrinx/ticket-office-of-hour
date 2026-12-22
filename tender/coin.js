@@ -1,5 +1,6 @@
+import { assetUrl } from './assets.js';
 export const coinAsset = (directory, name, className) =>
-  `<img class="${className}" src="./assets/${directory}/${name}" alt="" draggable="false">`;
+  `<img class="${className}" src="${assetUrl(`${directory}/${name}`)}" alt="" draggable="false">`;
 
 export function coinFaceLayers(directory, sector, engraving) {
   return `

@@ -1,11 +1,12 @@
+import { assetUrl } from './assets.js';
 import { chapterRange, chapters, content } from './content.js';
 import { startScrollProgress } from './scroll-progress.js';
-import { storyMarkup, storyScene } from './story.js';
-import { answerMarkup, answerScene } from './answer.js';
-import { tokenMarkup, tokenScene } from './token-scene.js';
-import { agingMarkup, agingScene } from './aging.js';
-import { processMarkup, processScene } from './process.js';
-import { networkMarkup, networkScene } from './network.js';
+import { storyMarkup, storyScene } from './story.js?entry=2';
+import { answerMarkup, answerScene } from './answer.js?entry=2';
+import { tokenMarkup, tokenScene } from './token-scene.js?entry=2';
+import { agingMarkup, agingScene } from './aging.js?entry=2';
+import { processMarkup, processScene } from './process.js?entry=2';
+import { networkMarkup, networkScene } from './network.js?entry=2';
 
 const { brand, hero, story, answer, order, links, fiction } = content;
 const chapterLinks = chapters.map(({ id, number, title }) => `
@@ -28,8 +29,8 @@ document.querySelector('#tender').innerHTML = `
   <header class="site-header frame" id="${hero.id}" tabindex="-1">
     <a class="wordmark hero-brand" href="#${hero.id}">
       <span class="hero-mark" aria-hidden="true">
-        <img src="./assets/s1/logo-ring.svg" alt="">
-        <img src="./assets/s1/logo-arc.svg" alt="">
+        <img src="${assetUrl('s1/logo-ring.svg')}" alt="">
+        <img src="${assetUrl('s1/logo-arc.svg')}" alt="">
       </span>${brand}
     </a>
     <details class="site-menu">

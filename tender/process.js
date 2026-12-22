@@ -1,11 +1,12 @@
+import { assetUrl } from './assets.js';
 const cashierLayers = ['body', 'canopy', 'sign', 'window', 'panel', 'counter', 'token', 'plinth'];
 
 function cashierMarkup({ title, window }) {
   return `
     <div class="process-media cashier" role="img" aria-label="${title}, ${window}">
-      <img class="cashier-glow" src="./assets/cashier/glow.svg" alt="">
+      <img class="cashier-glow" src="${assetUrl('cashier/glow.svg')}" alt="">
       ${cashierLayers.map((layer) => `
-        <img class="cashier-layer cashier-${layer}" src="./assets/cashier/${layer}.svg" alt="">
+        <img class="cashier-layer cashier-${layer}" src="${assetUrl(`cashier/${layer}.svg`)}" alt="">
       `).join('')}
       <span class="cashier-title" aria-hidden="true">${title}</span>
       <span class="cashier-number" aria-hidden="true">${window}</span>
